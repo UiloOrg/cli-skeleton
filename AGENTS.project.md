@@ -10,8 +10,8 @@
 ## 使用
 
 ```bash
-uilo-skeleton --url http://localhost:5173/page --selector '.page' --out skeleton.json
-uilo-skeleton --url http://localhost:5173/page --selector '.page' --format vue --out PageSkeleton.vue
+uilo-skeleton --url http://localhost:6069/page --selector '.page' --out skeleton.json
+uilo-skeleton --url http://localhost:6069/page --selector '.page' --format vue --out PageSkeleton.vue
 ```
 
 ## 强制

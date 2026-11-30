@@ -14,10 +14,10 @@ pnpm add -D @uilo/cli-skeleton
 
 ```bash
 # 输出 JSON
-pnpm exec uilo-skeleton --url http://localhost:5173/page --selector '.page' --out skeleton.json
+pnpm exec uilo-skeleton --url http://localhost:6069/page --selector '.page' --out skeleton.json
 
 # 输出 Vue SFC
-pnpm exec uilo-skeleton --url http://localhost:5173/page --selector '.page' --format vue --out PageSkeleton.vue
+pnpm exec uilo-skeleton --url http://localhost:6069/page --selector '.page' --format vue --out PageSkeleton.vue
 ```
 
 ## 参数
