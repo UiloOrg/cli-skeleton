@@ -24,7 +24,8 @@
     "ci": "uilo-ci",
     "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check",
     "prepare": "simple-git-hooks",
-    "postinstall": "uilo-rules index --write"
+    "postinstall": "uilo-rules index --write",
+    "release": "uilo-release"
   },
   "dependencies": {
     "playwright": "^1.65.1"
@@ -34,7 +35,8 @@
     "@uilo/lint-config": "^0.1.0",
     "eslint": "^9.17.0",
     "prettier": "^3.4.2",
-    "@uilo/cli-rules": "^0.1.0"
+    "@uilo/cli-rules": "^0.1.0",
+    "@uilo/cli-publish": "^0.1.0"
   },
   "engines": {
     "node": ">=24"
