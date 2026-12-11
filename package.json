@@ -1,6 +1,6 @@
 {
   "name": "@uilo/cli-skeleton",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Uilo 骨架屏生成命令行",
   "type": "module",
   "bin": {
@@ -24,7 +24,6 @@
     "ci": "uilo-ci",
     "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check",
     "prepare": "simple-git-hooks",
-    "postinstall": "uilo-rules index --write",
     "release": "uilo-release"
   },
   "dependencies": {
@@ -33,7 +32,7 @@
   "devDependencies": {
     "eslint": "^9.17.0",
     "prettier": "^3.4.2",
-    "@uilo/cli-publish": "^0.1.0",
+    "@uilo/cli-publish": "^0.1.1",
     "@uilo/config": "^0.2.0"
   },
   "engines": {
