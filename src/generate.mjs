@@ -1,6 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
+import { Command } from 'commander';
 import { chromium } from 'playwright';
+
+import { createSkeletonCli } from './i18n.mjs';
 
 export const DEFAULT_VIEWPORT = { width: 1280, height: 800 };
 
@@ -10,8 +13,8 @@ export const DEFAULT_VIEWPORT = { width: 1280, height: 800 };
  */
 export const generateSkeleton = async (options) => {
   const { url, content, selector, viewport = DEFAULT_VIEWPORT, wait = 300, exclude = [] } = options;
-  if (!selector) throw new Error('缺少 selector');
-  if (!url && !content) throw new Error('需要 url 或 content');
+  if (!selector) throw new Error('Missing selector');
+  if (!url && !content) throw new Error('url or content is required');
 
   const browser = await chromium.launch({ headless: true });
   try {
@@ -143,29 +146,26 @@ const shapes: SkeletonShape[] = ${JSON.stringify(shapes, null, 2)};
 </template>
 `;
 
-const parseArgs = (argv) => {
-  const args = {};
-  for (let index = 0; index < argv.length; index += 1) {
-    const item = argv[index];
-    if (!item.startsWith('--')) continue;
-    const key = item.slice(2);
-    const next = argv[index + 1];
-    if (next && !next.startsWith('--')) {
-      args[key] = next;
-      index += 1;
-    } else {
-      args[key] = true;
-    }
-  }
-  return args;
-};
-
 export const runCli = async (argv = process.argv.slice(2)) => {
-  const args = parseArgs(argv);
+  const { i18n, reporter } = createSkeletonCli(argv);
+  const t = (key, params) => i18n.format(key, params);
+  const program = new Command();
+  program
+    .name('uilo-skeleton')
+    .description(t('cli.skeleton.help.description'))
+    .option('-u, --url <url>', t('cli.skeleton.help.url'))
+    .option('-s, --selector <css>', t('cli.skeleton.help.selector'))
+    .option('-o, --out <file>', t('cli.skeleton.help.out'))
+    .option('-f, --format <format>', t('cli.skeleton.help.format'))
+    .option('-c, --content <file>', t('cli.skeleton.help.content'))
+    .option('-v, --viewport <size>', t('cli.skeleton.help.viewport'))
+    .option('-w, --wait <ms>', t('cli.skeleton.help.wait'))
+    .option('-e, --exclude <list>', t('cli.skeleton.help.exclude'))
+    .option('-l, --lang <locale>', t('cli.skeleton.help.lang'));
+  program.parse(argv, { from: 'user' });
+  const args = program.opts();
   if (!args.selector) {
-    console.error(
-      '用法：uilo-skeleton --url <地址> --selector <CSS> [--out file] [--format json|vue]',
-    );
+    console.error(t('cli.skeleton.usage'));
     process.exitCode = 1;
     return;
   }
@@ -187,7 +187,7 @@ export const runCli = async (argv = process.argv.slice(2)) => {
   const output = args.format === 'vue' ? renderVue(result.shapes) : JSON.stringify(result, null, 2);
   if (args.out) {
     await writeFile(String(args.out), output, 'utf8');
-    console.log(`已写入 ${args.out}（${result.shapes.length} 个形状）`);
+    reporter.info('cli.skeleton.written', { out: args.out, count: result.shapes.length });
     return;
   }
   console.log(output);

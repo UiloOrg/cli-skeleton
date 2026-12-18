@@ -1,0 +1,24 @@
+{
+  "cli": {
+    "skeleton": {
+      "usage": "用法：uilo-skeleton --url <地址> --selector <CSS> [--out file] [--format json|vue]",
+      "written": "已写入 {out}（{count} 个形状）",
+      "error": {
+        "missingSelector": "缺少 selector",
+        "needsTarget": "需要 url 或 content"
+      },
+      "help": {
+        "description": "Uilo 骨架屏生成命令行",
+        "url": "目标页面地址",
+        "selector": "目标容器 CSS 选择器",
+        "out": "输出文件路径",
+        "format": "输出格式 json | vue",
+        "content": "从本地 HTML 文件读取内容",
+        "viewport": "视口尺寸，如 1280x800",
+        "wait": "等待毫秒数",
+        "exclude": "排除的选择器（逗号分隔）",
+        "lang": "输出语言"
+      }
+    }
+  }
+}

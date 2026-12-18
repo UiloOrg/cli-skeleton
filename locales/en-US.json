@@ -1,0 +1,24 @@
+{
+  "cli": {
+    "skeleton": {
+      "usage": "Usage: uilo-skeleton --url <url> --selector <CSS> [--out file] [--format json|vue]",
+      "written": "Wrote {out} ({count} shapes)",
+      "error": {
+        "missingSelector": "Missing selector",
+        "needsTarget": "url or content is required"
+      },
+      "help": {
+        "description": "Uilo skeleton generator CLI",
+        "url": "Target page URL",
+        "selector": "Target container CSS selector",
+        "out": "Output file path",
+        "format": "Output format: json | vue",
+        "content": "Read HTML content from a local file",
+        "viewport": "Viewport size, e.g. 1280x800",
+        "wait": "Wait time in milliseconds",
+        "exclude": "Selectors to exclude (comma separated)",
+        "lang": "Output language"
+      }
+    }
+  }
+}
