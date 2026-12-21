@@ -1,6 +1,8 @@
 import { defineUiloConfig } from '@uilo/config/docs';
+import { cli } from '@uilo/config/rules';
 
 export default defineUiloConfig({
+  rules: cli,
   cli: {
     i18n: {
       source: 'zh-CN',
