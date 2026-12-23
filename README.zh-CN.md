@@ -2,8 +2,6 @@
 
 [English](https://github.com/UiloOrg/cli-skeleton/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改包内 `content/zh-CN.md` 后运行 `pnpm docs:gen`。
-
 从真实页面 DOM 提取布局形状并生成 Vue 骨架屏组件。
 
 **何时使用**：需要为已有页面快速生成骨架屏时使用。

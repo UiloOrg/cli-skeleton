@@ -2,8 +2,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/cli-skeleton/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
-
 Extracts layout shapes from a live page DOM and renders a Vue skeleton component.
 
 **When to use**：Use when you need a skeleton screen for an existing page.
