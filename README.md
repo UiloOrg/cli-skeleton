@@ -7,7 +7,6 @@ Extracts visible layout shapes from a real page DOM and emits JSON or a ready-to
 **When to use**：Use to generate loading placeholders matching the real layout of an existing page, or to generate a USkeleton component offline from local HTML.
 
 - Category: CLI
-- Since: 0.1.5
 - Repository: [UiloOrg/cli-skeleton](https://github.com/UiloOrg/cli-skeleton)
 - Documentation: [uiloorg.github.io/cli/cli/cli-skeleton](https://uiloorg.github.io/cli/cli/cli-skeleton)
 

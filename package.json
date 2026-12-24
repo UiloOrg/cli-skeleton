@@ -1,6 +1,6 @@
 {
   "name": "@uilo/cli-skeleton",
-  "version": "0.1.5",
+  "version": "1.0.0",
   "description": "Uilo 骨架屏生成命令行",
   "type": "module",
   "bin": {
@@ -29,16 +29,16 @@
   "dependencies": {
     "playwright": "^1.65.1",
     "commander": "^12.1.0",
-    "@uilo/cli-i18n": "^0.1.0",
-    "@uilo/config": "^0.2.20"
+    "@uilo/cli-i18n": "^1.0.0",
+    "@uilo/config": "^1.0.0"
   },
   "devDependencies": {
     "eslint": "^9.17.0",
     "prettier": "^3.4.2",
     "@uilo/cli-publish": "^0.1.2",
-    "@uilo/config": "^0.2.20",
-    "@uilo/cli-agents-md": "^0.4.3",
-    "@uilo/cli-ci": "^0.1.0"
+    "@uilo/config": "^1.0.0",
+    "@uilo/cli-agents-md": "^1.0.0",
+    "@uilo/cli-ci": "^1.0.0"
   },
   "engines": {
     "node": ">=24"
@@ -50,6 +50,7 @@
     "url": "git+https://github.com/UiloOrg/cli-skeleton.git"
   },
   "publishConfig": {
-    "access": "restricted"
-  }
+    "access": "public"
+  },
+  "license": "MIT"
 }

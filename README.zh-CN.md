@@ -7,7 +7,6 @@
 **何时使用**：需要为已有页面生成与真实布局一致的加载占位，或从本地 HTML 离线生成 USkeleton 组件时使用。
 
 - 分类：命令行
-- 起始版本：0.1.5
 - 仓库：[UiloOrg/cli-skeleton](https://github.com/UiloOrg/cli-skeleton)
 - 文档：[uiloorg.github.io/cli/zh-CN/cli/cli-skeleton](https://uiloorg.github.io/cli/zh-CN/cli/cli-skeleton)
 
