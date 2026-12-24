@@ -156,12 +156,12 @@ export const runCli = async (argv = process.argv.slice(2)) => {
     .option('-u, --url <url>', t('cli.skeleton.help.url'))
     .option('-s, --selector <css>', t('cli.skeleton.help.selector'))
     .option('-o, --out <file>', t('cli.skeleton.help.out'))
-    .option('-f, --format <format>', t('cli.skeleton.help.format'))
+    .option('-f, --format <format>', t('cli.skeleton.help.format'), 'json')
     .option('-c, --content <file>', t('cli.skeleton.help.content'))
-    .option('-v, --viewport <size>', t('cli.skeleton.help.viewport'))
-    .option('-w, --wait <ms>', t('cli.skeleton.help.wait'))
+    .option('-v, --viewport <size>', t('cli.skeleton.help.viewport'), '1280x800')
+    .option('-w, --wait <ms>', t('cli.skeleton.help.wait'), '300')
     .option('-e, --exclude <list>', t('cli.skeleton.help.exclude'))
-    .option('-l, --lang <locale>', t('cli.skeleton.help.lang'));
+    .option('-l, --lang <locale>', t('cli.skeleton.help.lang'), 'en-US');
   program.parse(argv, { from: 'user' });
   const args = program.opts();
   if (!args.selector) {
