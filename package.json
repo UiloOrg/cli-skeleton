@@ -23,7 +23,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "ci": "uilo-ci",
-    "test:rules": "uilo-rules check",
+    "test:rules": "uilo-agents-md check",
     "release": "uilo-release"
   },
   "dependencies": {
@@ -37,7 +37,7 @@
     "prettier": "^3.4.2",
     "@uilo/cli-publish": "^0.1.2",
     "@uilo/config": "^0.2.20",
-    "@uilo/cli-rules": "^0.3.0",
+    "@uilo/cli-agents-md": "^0.4.3",
     "@uilo/cli-ci": "^0.1.0"
   },
   "engines": {
