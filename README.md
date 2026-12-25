@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/cli-skeleton/blob/main/READM
 
 Extracts visible layout shapes from a real page DOM and emits JSON or a ready-to-mount USkeleton Vue skeleton component.
 
-**When to use**：Use to generate loading placeholders matching the real layout of an existing page, or to generate a USkeleton component offline from local HTML.
+**When to use**: Use to generate loading placeholders matching the real layout of an existing page, or to generate a USkeleton component offline from local HTML.
 
 - Category: CLI
 - Repository: [UiloOrg/cli-skeleton](https://github.com/UiloOrg/cli-skeleton)
@@ -166,7 +166,7 @@ Generate skeleton shapes from a real DOM. Coordinates are relative to the target
 | --------- | ----------------- | ------- | ----------- |
 | `options` | `SkeletonOptions` | —       | —           |
 
-**Returns**：`Promise<SkeletonResult>`
+**Returns**: `Promise<SkeletonResult>`
 
 #### `renderVue`
 
@@ -180,7 +180,7 @@ Emit a ready-to-use Vue SFC. The generated component imports `USkeleton` and `Sk
 | --------- | ----------------- | ------- | ----------- |
 | `shapes`  | `SkeletonShape[]` | —       | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `runCli`
 
@@ -194,7 +194,7 @@ Run the command-line entry point.
 | --------- | ---------- | ------- | ----------- |
 | `argv?`   | `string[]` | —       | —           |
 
-**Returns**：`Promise<void>`
+**Returns**: `Promise<void>`
 
 ### Variables
 

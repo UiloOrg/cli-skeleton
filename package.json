@@ -1,7 +1,7 @@
 {
   "name": "@uilo/cli-skeleton",
   "version": "1.0.0",
-  "description": "Uilo 骨架屏生成命令行",
+  "description": "Uilo skeleton generation CLI",
   "type": "module",
   "bin": {
     "uilo-skeleton": "cli.mjs"
