@@ -9,11 +9,11 @@ It solves the problem of "the page already exists, but a hand-written skeleton d
 - **Use it** when you have a reachable local/preview page and need a loading placeholder that matches the real layout for a page or page region, and want JSON or a Vue SFC rendered by `@uilo/kit-skeleton`.
 - **Not for** loading states inside a button or form control (use `USkeleton` directly), pixel-perfect screenshot placeholders, generating unified components for frameworks other than Vue, or source-only pages without a rendered DOM.
 
-| Approach | Layout source | Consistency with the live page | Good for |
-| --- | --- | --- | --- |
-| This tool (DOM extraction) | Visible leaf nodes of the real page | Tracks current DOM and viewport | Page or region placeholders on existing pages |
-| Hand-written `USkeleton` shapes | Manual estimation | Drifts when the page changes | Small, fixed loading states |
-| Screenshot/image placeholder | Image | Pixel-identical but heavy and rigid | Image previews or transition artwork |
+| Approach                        | Layout source                       | Consistency with the live page      | Good for                                      |
+| ------------------------------- | ----------------------------------- | ----------------------------------- | --------------------------------------------- |
+| This tool (DOM extraction)      | Visible leaf nodes of the real page | Tracks current DOM and viewport     | Page or region placeholders on existing pages |
+| Hand-written `USkeleton` shapes | Manual estimation                   | Drifts when the page changes        | Small, fixed loading states                   |
+| Screenshot/image placeholder    | Image                               | Pixel-identical but heavy and rigid | Image previews or transition artwork          |
 
 ## Core advantages
 
@@ -61,7 +61,9 @@ pnpm exec uilo-skeleton --url http://localhost:6069/page --selector '.page' --fo
 <div id="card" style="width: 320px; padding: 16px">
   <div style="width: 48px; height: 48px; border-radius: 50%"></div>
   <h3 style="font-size: 16px; line-height: 24px">Card title</h3>
-  <p style="font-size: 14px; line-height: 20px">A short description that wraps to multiple lines.</p>
+  <p style="font-size: 14px; line-height: 20px">
+    A short description that wraps to multiple lines.
+  </p>
   <button style="width: 120px; height: 32px; border-radius: 6px">Action</button>
 </div>
 ```
@@ -92,17 +94,17 @@ const component = renderVue(result.shapes);
 
 ## Options and conventions
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `-u, --url <url>` | Target page URL; use either this or `--content` | — |
-| `-c, --content <file>` | Read HTML content from a local file | — |
-| `-s, --selector <css>` | Target container CSS selector (required) | — |
-| `-o, --out <file>` | Write to a file; prints to stdout when omitted | — |
-| `-f, --format <json\|vue>` | Output format | `json` |
-| `-v, --viewport <WxH>` | Browser viewport | `1280x800` |
-| `-w, --wait <ms>` | Extra wait after the target becomes visible | `300` |
-| `-e, --exclude <list>` | Comma-separated selectors to exclude | — |
-| `-l, --lang <locale>` | CLI output language (`en-US` / `zh-CN`) | `en-US` |
+| Option                     | Description                                     | Default    |
+| -------------------------- | ----------------------------------------------- | ---------- |
+| `-u, --url <url>`          | Target page URL; use either this or `--content` | —          |
+| `-c, --content <file>`     | Read HTML content from a local file             | —          |
+| `-s, --selector <css>`     | Target container CSS selector (required)        | —          |
+| `-o, --out <file>`         | Write to a file; prints to stdout when omitted  | —          |
+| `-f, --format <json\|vue>` | Output format                                   | `json`     |
+| `-v, --viewport <WxH>`     | Browser viewport                                | `1280x800` |
+| `-w, --wait <ms>`          | Extra wait after the target becomes visible     | `300`      |
+| `-e, --exclude <list>`     | Comma-separated selectors to exclude            | —          |
+| `-l, --lang <locale>`      | CLI output language (`en-US` / `zh-CN`)         | `en-US`    |
 
 - Mark decorative elements or ad slots with `data-skeleton-ignore` to skip them without maintaining a separate selector list.
 - The selector must match a visible element; missing selectors, missing `url` / `content`, or timeouts fail immediately.

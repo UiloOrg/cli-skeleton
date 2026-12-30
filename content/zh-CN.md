@@ -9,11 +9,11 @@
 - **适合**：已有可访问的本地/预览页面，需要为页面或页面区域快速生成与真实布局一致的加载占位；希望产物是 JSON 或 Vue SFC，并交给 `@uilo/kit-skeleton` 渲染时。
 - **不适合**：只想要按钮、表单内部的加载态（直接使用 `USkeleton` 组件即可）；需要像素级截图占位、跨框架直接生成本项目以外的统一组件，或页面没有可运行 DOM、只存在静态源码时。
 
-| 方式 | 布局来源 | 与真实页面的一致性 | 适用场景 |
-| --- | --- | --- | --- |
-| 本工具（DOM 提取） | 真实页面可见叶子节点 | 随当前页面 DOM 与视口变化 | 已有页面的首屏/区域加载占位 |
-| 手写 `USkeleton` 形状 | 人工估算 | 容易随页面改版失真 | 简单、固定的小组件加载态 |
-| 页面截图/图片占位 | 图片 | 像素一致但体积大、主题和尺寸适配差 | 图片预览或过渡动画场景 |
+| 方式                  | 布局来源             | 与真实页面的一致性                 | 适用场景                    |
+| --------------------- | -------------------- | ---------------------------------- | --------------------------- |
+| 本工具（DOM 提取）    | 真实页面可见叶子节点 | 随当前页面 DOM 与视口变化          | 已有页面的首屏/区域加载占位 |
+| 手写 `USkeleton` 形状 | 人工估算             | 容易随页面改版失真                 | 简单、固定的小组件加载态    |
+| 页面截图/图片占位     | 图片                 | 像素一致但体积大、主题和尺寸适配差 | 图片预览或过渡动画场景      |
 
 ## 核心优势
 
@@ -61,7 +61,9 @@ pnpm exec uilo-skeleton --url http://localhost:6069/page --selector '.page' --fo
 <div id="card" style="width: 320px; padding: 16px">
   <div style="width: 48px; height: 48px; border-radius: 50%"></div>
   <h3 style="font-size: 16px; line-height: 24px">Card title</h3>
-  <p style="font-size: 14px; line-height: 20px">A short description that wraps to multiple lines.</p>
+  <p style="font-size: 14px; line-height: 20px">
+    A short description that wraps to multiple lines.
+  </p>
   <button style="width: 120px; height: 32px; border-radius: 6px">Action</button>
 </div>
 ```
@@ -92,17 +94,17 @@ const component = renderVue(result.shapes);
 
 ## 选项与约定
 
-| 选项 | 说明 | 默认值 |
-| --- | --- | --- |
-| `-u, --url <url>` | 目标页面地址，与 `--content` 二选一 | — |
-| `-c, --content <file>` | 从本地 HTML 文件读取内容 | — |
-| `-s, --selector <css>` | 目标容器 CSS 选择器，必填 | — |
-| `-o, --out <file>` | 写入文件；省略时把结果打印到 stdout | — |
-| `-f, --format <json\|vue>` | 输出格式 | `json` |
-| `-v, --viewport <WxH>` | 浏览器视口 | `1280x800` |
-| `-w, --wait <ms>` | 目标容器可见后的额外等待时间 | `300` |
-| `-e, --exclude <list>` | 排除的选择器列表，逗号分隔 | — |
-| `-l, --lang <locale>` | CLI 输出语言（`en-US` / `zh-CN`） | `en-US` |
+| 选项                       | 说明                                | 默认值     |
+| -------------------------- | ----------------------------------- | ---------- |
+| `-u, --url <url>`          | 目标页面地址，与 `--content` 二选一 | —          |
+| `-c, --content <file>`     | 从本地 HTML 文件读取内容            | —          |
+| `-s, --selector <css>`     | 目标容器 CSS 选择器，必填           | —          |
+| `-o, --out <file>`         | 写入文件；省略时把结果打印到 stdout | —          |
+| `-f, --format <json\|vue>` | 输出格式                            | `json`     |
+| `-v, --viewport <WxH>`     | 浏览器视口                          | `1280x800` |
+| `-w, --wait <ms>`          | 目标容器可见后的额外等待时间        | `300`      |
+| `-e, --exclude <list>`     | 排除的选择器列表，逗号分隔          | —          |
+| `-l, --lang <locale>`      | CLI 输出语言（`en-US` / `zh-CN`）   | `en-US`    |
 
 - 使用 `data-skeleton-ignore` 属性可以直接在页面中标记不参与骨架的装饰元素或广告位，无需重复维护选择器。
 - 目标选择器需要匹配到可见元素；超时、缺少选择器、缺少 `url` / `content` 会直接失败。
