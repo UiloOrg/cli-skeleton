@@ -23,7 +23,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "ci": "uilo-ci",
-    "test:rules": "uilo-agents-md check"
+    "test:rules": "uilo-agents-md check",
+    "prepublishOnly": "pnpm test"
   },
   "dependencies": {
     "playwright": "^1.65.1",
