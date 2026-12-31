@@ -23,4 +23,4 @@ uilo-skeleton --url http://localhost:6069/page --selector '.page' --format vue -
 
 ## 规则加载（必读）
 
-- `docs/agents/core/规则体系.md`（必读：规则分层、读取顺序、归属判定）。
+- `docs/agents/core/document-system.md`（必读：规则分层、读取顺序、归属判定）。
